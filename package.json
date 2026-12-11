@@ -1,0 +1,23 @@
+{
+  "name": "redox-software-store",
+  "version": "1.0.0",
+  "description": "Red|Bag Software Marketplace",
+  "scripts": {
+    "test": "node --check server.js && node --check public/js/app.js && node --check public/js/feedback.js && node --check public/js/particles.js && node --check admin/js/admin.js && node --check database/db.js && node --check database/init.js && node --check middleware/auth.js && node --check routes/auth.js && node --check routes/software.js && node --check routes/feedback.js && node --test tests/feedback.test.js",
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "db:init": "node database/init.js"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "multer": "^2.5.0",
+    "nodemailer": "^10.6.6",
+    "pg": "^8.23.1"
+  }
+}

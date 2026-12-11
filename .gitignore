@@ -1,0 +1,28 @@
+
+# Maxfiy sozlamalar
+.env
+.env.*
+!.env.example
+
+# Node.js paketlari
+node_modules/
+
+# Yuklangan dasturlar va foydalanuvchi fayllari
+uploads/
+
+# Loglar
+*.log
+npm-debug.log*
+
+# Operatsion tizim fayllari
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Zaxira fayllari
+*.backup
+*.bak
+
+# Electron build natijalari
+dist/
+release/

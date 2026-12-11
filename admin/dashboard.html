@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Red|Bag — Admin boshqaruvi</title>
+  <link rel="icon" type="image/png" href="/assets/Store_icon.png">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/admin/css/admin.css">
+</head>
+<body class="admin-body">
+  <aside class="admin-sidebar">
+    <a class="brand" href="/"><img class="brand-icon" src="/assets/Store_icon.png" alt=""><span><strong>Red|Bag</strong><small>CONTROL CENTER</small></span></a>
+    <nav class="admin-nav" aria-label="Admin navigatsiya">
+      <a class="active" href="/admin/dashboard.html">Dashboard</a>
+      <a href="#analytics">Software Analytics</a>
+      <a href="#categories">Kategoriyalar</a>
+      <a href="/admin/dashboard.html#software">Dasturlar</a>
+      <a href="#feedback">Feedback Center <span id="feedback-unread-badge" class="unread-badge" hidden>0</span></a>
+    </nav>
+  </aside>
+  <main class="admin-main">
+    <section class="admin-login admin-panel" id="admin-login">
+      <span class="section-kicker">ADMIN CONTROL CENTER</span>
+      <h1>Admin sifatida kirish</h1>
+      <p>PostgreSQL’dagi mavjud admin username yoki emailingiz va parolingizni kiriting.</p>
+      <form id="admin-login-form" class="login-form">
+        <label>Username yoki email<input name="login" autocomplete="username" required></label>
+        <label>Parol<input name="password" type="password" autocomplete="current-password" required></label>
+        <button class="btn btn-primary" type="submit">Kirish</button>
+        <p id="login-status" aria-live="polite"></p>
+      </form>
+    </section>
+    <div id="admin-content" hidden>
+    <header class="admin-topbar">
+      <div><span class="section-kicker">ADMIN CONTROL CENTER</span><h1>Boshqaruv paneli</h1><p id="admin-identity"></p></div>
+      <div class="topbar-actions">
+        <button class="btn btn-ghost" id="admin-particles-toggle" type="button" aria-pressed="true">Zarracha effekti: yoqilgan</button>
+        <a class="btn btn-ghost" href="/">Do‘konga qaytish</a>
+        <button class="btn btn-ghost" id="admin-logout" type="button">Chiqish</button>
+      </div>
+    </header>
+    <section class="admin-stats" id="dashboard">
+      <article><span>Jami dasturlar</span><strong id="stat-software">—</strong></article>
+      <article><span>Jami yuklab olish</span><strong id="stat-downloads">—</strong></article>
+      <article><span>Foydalanuvchilar</span><strong id="stat-users">—</strong></article>
+      <article><span>Kutilayotgan arizalar</span><strong id="stat-pending">—</strong></article>
+    </section>
+    <section class="admin-panel" id="analytics">
+      <div class="admin-panel-head">
+        <div><span class="section-kicker">REAL POSTGRESQL DATA</span><h2>Software Analytics</h2></div>
+        <label class="analytics-period">Davr
+          <select id="analytics-period">
+            <option value="day">Kunlik</option><option value="week" selected>Haftalik</option><option value="month">Oylik</option>
+          </select>
+        </label>
+      </div>
+      <p id="analytics-status" class="admin-list-status" aria-live="polite">Analitika yuklanmoqda...</p>
+      <div class="analytics-summary">
+        <article><span>Jami ko‘rishlar</span><strong id="analytics-total-views">—</strong><small id="analytics-period-views">Davr bo‘yicha: —</small></article>
+        <article><span>Jami yuklab olish</span><strong id="analytics-total-downloads">—</strong><small id="analytics-period-downloads">Davr bo‘yicha: —</small></article>
+        <article><span>Eng ko‘p ko‘rilgan</span><strong id="analytics-most-viewed">—</strong></article>
+        <article><span>Eng ko‘p yuklangan</span><strong id="analytics-most-downloaded">—</strong></article>
+      </div>
+      <div class="analytics-chart-wrap">
+        <div class="analytics-chart-heading"><h3>Ko‘rishlar va yuklab olishlar</h3><span><i class="legend-views"></i>Ko‘rishlar <i class="legend-downloads"></i>Yuklab olishlar</span></div>
+        <div id="analytics-chart" class="analytics-chart" role="img" aria-label="Davr bo‘yicha ko‘rishlar va yuklab olishlar diagrammasi"></div>
+      </div>
+      <div class="analytics-ranking">
+        <section><h3>Eng mashhur dasturlar</h3><ol id="popular-software-list"></ol></section>
+        <section><h3>Eng yuqori reyting</h3><ol id="rated-software-list"></ol></section>
+      </div>
+      <div class="analytics-table-wrap">
+        <h3>Barcha dasturlar</h3>
+        <table class="analytics-table">
+          <thead><tr><th>Dastur</th><th>Ko‘rishlar</th><th>Yuklab olishlar</th><th>Reyting</th><th>Sharhlar</th></tr></thead>
+          <tbody id="analytics-software-list"></tbody>
+        </table>
+      </div>
+    </section>
+    <section class="admin-panel" id="categories">
+      <div class="admin-panel-head"><div><span class="section-kicker">CATALOG</span><h2>Kategoriyalar</h2></div></div>
+      <form id="category-form" class="category-form">
+        <label for="category-name">Yangi kategoriya nomi</label>
+        <div><input id="category-name" name="name" maxlength="80" required placeholder="Masalan: Grafik dizayn"><button class="btn btn-primary" type="submit">Kategoriya qo‘shish</button></div>
+        <p id="category-status" class="admin-list-status" aria-live="polite"></p>
+      </form>
+      <p class="category-help">Dasturi biriktirilgan kategoriyani o‘chirish mumkin emas. Avval dasturga boshqa kategoriya tanlang.</p>
+      <div id="category-management-list" class="category-management-list" aria-live="polite"></div>
+    </section>
+    <section class="admin-panel" id="software">
+      <div class="admin-panel-head"><div><span class="section-kicker">CONTENT</span><h2>Dastur boshqaruvi</h2></div></div>
+      <form id="software-upload-form" class="admin-form">
+        <label>Dastur nomi<input name="name" required></label>
+        <label>Qisqa tavsif<input name="shortDescription" maxlength="300"></label>
+        <label>Kategoriya<select name="category" id="software-category" required><option value="">Kategoriyalar yuklanmoqda...</option></select></label>
+        <label>Versiya<input name="version" value="1.0.0"></label>
+        <label>Operatsion tizimlar<input name="supportedOS" placeholder="Windows, Linux"></label>
+        <label>To‘liq tavsif<textarea name="description" rows="4"></textarea></label>
+        <label>O‘rnatish ko‘rsatmasi<textarea name="installationInstructions" rows="3"></textarea></label>
+        <label>O‘zgartirishlar<textarea name="releaseNotes" rows="3"></textarea></label>
+        <label>Ikonka<input type="file" name="icon" accept="image/png,image/jpeg,image/webp"></label>
+        <label>Skrinshotlar<input type="file" name="screenshots" accept="image/png,image/jpeg,image/webp" multiple></label>
+        <label>O‘rnatish paketi<input type="file" name="package" accept=".exe,.msi,.zip,.7z,.apk,.dmg,.deb,.rpm,.tar.gz" required></label>
+        <label class="check-label"><input type="checkbox" name="publish"> Darhol nashr qilish</label>
+        <button class="btn btn-primary" type="submit">Dasturni saqlash</button>
+        <p id="upload-status" aria-live="polite"></p>
+      </form>
+    </section>
+    <section class="admin-panel" id="software-list">
+      <div class="admin-panel-head">
+        <div><span class="section-kicker">CATALOG</span><h2>Saqlangan dasturlar</h2></div>
+        <button class="btn btn-ghost" id="reload-software" type="button">Yangilash</button>
+      </div>
+      <p id="software-list-status" class="admin-list-status" aria-live="polite">Dasturlar yuklanmoqda...</p>
+      <div id="software-management-list" class="software-management-list"></div>
+    </section>
+    <section class="admin-panel" id="feedback">
+      <div class="admin-panel-head"><div><span class="section-kicker">SUPPORT & CONVERSATIONS</span><h2>Feedback Center</h2></div></div>
+      <div class="feedback-toolbar">
+        <input id="feedback-search" type="search" placeholder="Ism, email yoki mavzu bo‘yicha izlash" aria-label="Feedback izlash">
+        <select id="feedback-status-filter" aria-label="Status bo‘yicha filtrlash">
+          <option value="">Barcha statuslar</option><option value="pending">Pending</option><option value="replied">Replied</option><option value="closed">Closed</option>
+        </select>
+      </div>
+      <p id="feedback-list-status" class="admin-list-status" aria-live="polite">Feedbacklar yuklanmoqda...</p>
+      <div class="feedback-center">
+        <div id="feedback-management-list" class="feedback-conversation-list"></div>
+        <section class="feedback-chat" aria-label="Feedback suhbati">
+          <div class="feedback-chat-heading">
+            <div><strong id="feedback-chat-subject">Suhbatni tanlang</strong><small id="feedback-chat-contact"></small></div>
+            <div class="feedback-chat-controls">
+              <select id="feedback-chat-status" aria-label="Suhbat statusi" disabled>
+                <option value="pending">Pending</option><option value="replied">Replied</option><option value="closed">Closed</option>
+              </select>
+              <button class="btn btn-ghost" id="feedback-read-toggle" type="button" disabled>O‘qilmagan</button>
+              <button class="btn btn-ghost" id="feedback-delete" type="button" disabled>O‘chirish</button>
+            </div>
+          </div>
+          <div id="feedback-chat-messages" class="feedback-chat-messages"><p class="chat-empty">Suhbat tarixini ko‘rish uchun feedbackni tanlang.</p></div>
+          <form id="feedback-reply-form" class="feedback-reply-form">
+            <textarea name="body" rows="3" maxlength="10000" placeholder="Javob yozing..." required disabled></textarea>
+            <div><label><input type="checkbox" name="sendEmail"> Javobni email orqali yuborish</label><button class="btn btn-primary" type="submit" disabled>Javob yuborish</button></div>
+            <p id="feedback-reply-status" aria-live="polite"></p>
+          </form>
+        </section>
+      </div>
+    </section>
+    </div>
+  </main>
+  <dialog id="delete-software-dialog" class="delete-software-dialog">
+    <form method="dialog">
+      <div class="delete-dialog-icon">!</div>
+      <span class="section-kicker">DARHOL O‘CHIRISH</span>
+      <h2>Dastur o‘chirilsinmi?</h2>
+      <p><strong id="delete-software-name">Bu dastur</strong>, barcha versiyalar, paket fayllari va skrinshotlar bazadan butunlay o‘chiriladi.</p>
+      <div class="delete-dialog-actions">
+        <button class="btn btn-ghost" value="cancel">Bekor qilish</button>
+        <button class="btn delete-confirm" id="confirm-delete-software" value="confirm">Ha, o‘chirish</button>
+      </div>
+    </form>
+  </dialog>
+  <div id="admin-toast" class="admin-toast" role="status" aria-live="polite"></div>
+  <script src="/js/particles.js"></script>
+  <script src="/admin/js/admin.js"></script>
+</body>
+</html>

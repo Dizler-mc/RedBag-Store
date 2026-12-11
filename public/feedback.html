@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0d">
+  <title>Feedback Center — REDOX</title>
+  <link rel="icon" type="image/png" href="/assets/Store_icon.png">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/"><img class="brand-icon" src="/assets/Store_icon.png" alt=""><span><strong>REDOX</strong><small>SOFTWARE STORE</small></span></a>
+      <nav class="main-nav"><a href="/">Bosh sahifa</a><a href="/software.html">Dasturlar</a><a class="active" href="/feedback.html">Feedback Center</a></nav>
+    </div>
+  </header>
+  <main class="container section feedback-page">
+    <section class="store-discover">
+      <div><span class="section-kicker">REDOX SUPPORT</span><h1>Feedback Center</h1><p>Fikringizni yuboring va suhbat orqali javoblarni kuzating.</p></div>
+      <img src="/assets/Brand_redox.png" alt="">
+    </section>
+    <div class="feedback-page-grid">
+      <section class="feedback-page-panel">
+        <span class="section-kicker">YANGI SUHBAT</span>
+        <h2>Fikr yoki muammo yuborish</h2>
+        <form id="public-feedback-form" class="feedback-form">
+          <label>Ism yoki username<input name="name" maxlength="120" required autocomplete="name"></label>
+          <label>Email manzili<input name="email" type="email" maxlength="255" required autocomplete="email"></label>
+          <label>Mavzu<input name="subject" maxlength="160" required></label>
+          <label>Xabar<textarea name="body" rows="5" maxlength="10000" required></textarea></label>
+          <button class="btn btn-primary" type="submit">Xabar yuborish</button>
+          <p id="public-feedback-status" class="feedback-status" aria-live="polite"></p>
+        </form>
+      </section>
+      <section class="feedback-page-panel">
+        <span class="section-kicker">SUHBATLAR</span>
+        <h2>Mening xabarlarim</h2>
+        <p id="user-conversations-status" class="feedback-status" aria-live="polite"></p>
+        <div class="user-conversation-layout">
+          <div id="user-conversation-list" class="user-conversation-list"></div>
+          <section class="user-chat" aria-label="Feedback suhbati">
+            <h3 id="user-chat-subject">Suhbatni tanlang</h3>
+            <div id="user-chat-messages" class="user-chat-messages"><p class="chat-empty">Saqlangan suhbatlaringiz shu yerda ko‘rinadi.</p></div>
+            <form id="user-reply-form" class="user-reply-form">
+              <textarea name="body" rows="3" maxlength="10000" placeholder="Javob yozing..." required disabled></textarea>
+              <button class="btn btn-primary" type="submit" disabled>Javob yuborish</button>
+              <p id="user-reply-status" class="feedback-status" aria-live="polite"></p>
+            </form>
+          </section>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script src="/js/app.js"></script>
+  <script src="/js/feedback.js"></script>
+  <script src="/js/particles.js"></script>
+</body>
+</html>

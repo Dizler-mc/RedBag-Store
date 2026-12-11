@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>All Software — Red|Bag</title>
+  <link rel="icon" type="image/png" href="/assets/Store_icon.png">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header store-site-header">
+    <div class="container header-inner store-header-inner">
+      <a class="brand" href="/"><img class="brand-icon" src="/assets/Store_icon.png" alt=""><span><strong>Red|Bag</strong><small>SOFTWARE STORE</small></span></a>
+      <form id="catalog-search" class="search-box store-search" role="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+        <label class="sr-only" for="catalog-query">Dastur qidirish</label>
+        <input id="catalog-query" name="q" type="search" list="software-suggestions" placeholder="Search software..." data-i18n-placeholder="catalogSearch">
+        <button class="btn btn-primary" type="submit" data-i18n="search">Search</button>
+      </form>
+      <div class="header-actions">
+        <a class="btn btn-ghost account-link" href="/admin/dashboard.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M4.5 20a7.5 7.5 0 0 1 15 0"></path></svg>
+          <span data-i18n="login">Sign in</span>
+        </a>
+      </div>
+    </div>
+  </header>
+  <div class="store-layout">
+    <aside class="store-sidebar">
+      <nav class="store-primary-nav" aria-label="Do‘kon navigatsiyasi">
+        <a href="/" class="store-side-link"><span aria-hidden="true">⌂</span>Bosh sahifa</a>
+        <a href="/software.html" class="store-side-link active"><span aria-hidden="true">▦</span>Dasturlar</a>
+        <a href="/software.html?sort=popular" class="store-side-link"><span aria-hidden="true">↗</span>Mashhur</a>
+        <a href="/software.html?sort=latest" class="store-side-link"><span aria-hidden="true">✦</span>Yangi</a>
+      </nav>
+      <div class="store-sidebar-bottom">
+        <a href="/feedback.html" class="store-side-link"><span aria-hidden="true">?</span>Yordam</a>
+      </div>
+    </aside>
+    <main class="store-main">
+      <section class="store-discover">
+        <div>
+          <span class="section-kicker">RED|BAG STORE</span>
+          <h1 data-i18n="discover">Discover your next favorite app</h1>
+          <p data-i18n="safeDownloads">Hand-picked apps. Trusted downloads.</p>
+          <a class="btn btn-primary store-hero-button" href="#software-catalog">Do‘konni ko‘rish <span aria-hidden="true">→</span></a>
+        </div>
+        <img src="/assets/Brand_redox.png" alt="Redox Corporation">
+      </section>
+      <section class="store-category-section" aria-label="Dastur kategoriyalari">
+        <div class="section-heading">
+          <div><span class="section-kicker">BROWSE BY CATEGORY</span><h2>Kategoriyalar</h2></div>
+        </div>
+        <nav id="store-category-list" class="store-category-nav" aria-label="Kategoriyalar">
+          <span class="store-category-link">Kategoriyalar yuklanmoqda...</span>
+        </nav>
+      </section>
+      <section class="store-catalog-section" id="software-catalog-section">
+        <div class="section-heading">
+          <div><span class="section-kicker">MARKETPLACE</span><h2 id="page-title" data-i18n="pageAll">All Software</h2></div>
+        </div>
+        <div id="software-catalog" class="software-grid" aria-live="polite" aria-busy="true">
+          <div class="store-skeleton-card" aria-hidden="true"><span class="store-skeleton-icon"></span><span class="store-skeleton-line"></span><span class="store-skeleton-line short"></span><span class="store-skeleton-footer"></span></div>
+          <div class="store-skeleton-card" aria-hidden="true"><span class="store-skeleton-icon"></span><span class="store-skeleton-line"></span><span class="store-skeleton-line short"></span><span class="store-skeleton-footer"></span></div>
+          <div class="store-skeleton-card" aria-hidden="true"><span class="store-skeleton-icon"></span><span class="store-skeleton-line"></span><span class="store-skeleton-line short"></span><span class="store-skeleton-footer"></span></div>
+          <div class="store-skeleton-card" aria-hidden="true"><span class="store-skeleton-icon"></span><span class="store-skeleton-line"></span><span class="store-skeleton-line short"></span><span class="store-skeleton-footer"></span></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <datalist id="software-suggestions"></datalist>
+  <script src="/js/app.js"></script>
+  <script src="/js/particles.js"></script>
+</body>
+</html>
